@@ -2,19 +2,34 @@
 
 int main() {
     
-    int spaces;
+    std::cout << "Welcome! Let's play a board game.\n";
+
+    int rows;
+    std::cout << "How many rows should the board have?: ";
+    std::cin >> rows;
+
+    int columns;
+    std::cout << "How many columns should the board have?: ";
+    std::cin >> columns;
+
+    std::cout << "Great! Your board has " << rows * columns << " spaces on it.\n";
+
     std::string name;
-    std::cin >> spaces >> name;
-    ForestWalk game(spaces);
-    Player p1(name);
-    
-    int row, column, num;
-    std::cin >> row >> column >> num;
-    
-    game.setSpace(row, column, num);
-    
-    int spaceLabel {game.getSpace(row, column)};
-    std::cout << spaceLabel;
+    std::cout << "What would you like to call yourself?: ";
+    std::cin >> name;
+    Player player(name);
+
+    ForestWalk game(rows, columns);
+
+    for (int r = 1; r <= rows; r++) {
+        for (int c = 1; c <= columns; c++) {
+            std::cout << game.getSpace(r, c) << " ";
+        }
+        std::cout << "\n";
+    }
+
+
+
 
     
     

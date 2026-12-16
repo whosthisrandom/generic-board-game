@@ -2,7 +2,7 @@
 
 class Player {
     public:
-        // Player constructors
+        // Player constructors and destructor
         Player(std::string& name, int& spacesLeft) {
             this->name = name;
             this->spacesLeft = spacesLeft;
@@ -15,6 +15,7 @@ class Player {
             name = "Anonymous";
             spacesLeft = 30;
         }
+        ~Player() {}
         
         // getter functions
         std::string getName() {
